@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx creator="StravaGPX" version="1.1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+ <metadata>
+  <time>2024-10-23T13:15:14Z</time>
+ </metadata>
+ <trk>
+  <name>Afternoon Run</name>
+  <type>running</type>
+  <trkseg>
+   <trkpt lat="25.2538520" lon="55.3958580">
+    <ele>11.3</ele>
+    <time>2024-10-23T13:15:14Z</time>
+   </trkpt>
+   <trkpt lat="25.2538580" lon="55.3958560">
+    <ele>11.2</ele>
+    <time>2024-10-23T13:15:15Z</time>
+   </trkpt>
+   <trkpt lat="25.2538680" lon="55.3958450">
+    <ele>11.2</ele>
+    <time>2024-10-23T13:15:16Z</time>
+   </trkpt>
+   <trkpt lat="25.2538790" lon="55.3958390">
+    <ele>11.2</ele>
+    <time>2024-10-23T13:15:17Z</time>
+   </trkpt>
+   <trkpt lat="25.2538850" lon="55.3958320">
+    <ele>11.2</ele>
+    <time>2024-10-23T13:15:18Z</time>
+   </trkpt>
+   <trkpt lat="25.2538910" lon="55.3958260">
+    <ele>11.1</ele>
+    <time>2024-10-23T13:15:19Z</time>
+   </trkpt>
+   <trkpt lat="25.2538980" lon="55.3958200">
+    <ele>11.1</ele>
+    <time>2024-10-23T13:15:20Z</time>
+   </trkpt>
+   <trkpt lat="25.2539030" lon="55.3958140">
+    <ele>11.1</ele>
+    <time>2024-10-23T13:15:21Z</time>
+   </trkpt>
+   <trkpt lat="25.2539080" lon="55.3958090">
+    <ele>11.1</ele>
+    <time>2024-10-23T13:15:22Z</time>
+   </trkpt>
+   <trkpt lat="25.2539330" lon="55.3957860">
+    <ele>11.0</ele>
+    <time>2024-10-23T13:15:25Z</time>
+   </trkpt>
+   <trkpt lat="25.2539330" lon="55.3957860">
+    <ele>11.0</ele>
+    <time>2024-10-23T13:15:26Z</time>
+   </trkpt>
+  </trkseg>
+ </trk>
+</gpx>
