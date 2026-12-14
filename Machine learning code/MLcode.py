@@ -1,3 +1,7 @@
+import argparse
+from io import BytesIO
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -5,13 +9,39 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 
-from pathlib import Path
-import pandas as pd
-
 BASE_DIR = Path(__file__).resolve().parent
-pub = pd.read_csv(BASE_DIR / "strava_data_clean.csv")
 
-pub = pd.read_csv("strava_data_clean.csv")
+
+def load_private_inputs():
+    parser = argparse.ArgumentParser(description="Evaluate Strava activities")
+    parser.add_argument("--encrypted-dir", type=Path, help="Directory of encrypted CSVs")
+    parser.add_argument("--key", type=Path, help="Path to the Fernet key")
+    args = parser.parse_args()
+    if bool(args.encrypted_dir) != bool(args.key):
+        parser.error("Supply --encrypted-dir and --key together.")
+
+    files = ("strava_activity_features.csv", "gpx_inventory.csv",
+             "cleaning_report.csv", "strava_timeseries_clean.csv")
+    if args.key is None:
+        return [pd.read_csv(BASE_DIR / name) for name in files]
+
+    from cryptography.fernet import Fernet, InvalidToken
+
+    frames = []
+    try:
+        cipher = Fernet(args.key.read_bytes().strip())
+        for name in files:
+            path = args.encrypted_dir / (name + ".fernet")
+            data = cipher.decrypt(path.read_bytes())
+            frames.append(pd.read_csv(BytesIO(data)))
+    except InvalidToken:
+        parser.error(f"Cannot verify {name}. Check the key and encrypted file.")
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+    return frames
+
+
+pub = pd.read_csv(BASE_DIR / "strava_data_clean.csv")
 MILES_TO_KM = 1.609344
 FEET_TO_M = 0.3048
 MPH_TO_MS = 0.44704
@@ -29,10 +59,7 @@ public_std = pd.DataFrame({
 valid_sports = {"Run", "Ride", "Walk"}
 train_df = public_std[public_std["sport_label"].isin(valid_sports)].copy()
 
-feat = pd.read_csv("strava_activity_features.csv")
-inv = pd.read_csv("gpx_inventory.csv")
-rep = pd.read_csv("cleaning_report.csv")
-ts_clean = pd.read_csv("strava_timeseries_clean.csv")
+feat, inv, rep, ts_clean = load_private_inputs()
 
 for df in (feat, inv, rep, ts_clean):
     df["activity_id"] = df["activity_id"].astype("int64")
