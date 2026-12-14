@@ -11,7 +11,6 @@ import pandas as pd
 BASE_DIR = Path(__file__).resolve().parent
 pub = pd.read_csv(BASE_DIR / "strava_data_clean.csv")
 
-pub = pd.read_csv("strava_data_clean.csv")
 MILES_TO_KM = 1.609344
 FEET_TO_M = 0.3048
 MPH_TO_MS = 0.44704
@@ -29,10 +28,10 @@ public_std = pd.DataFrame({
 valid_sports = {"Run", "Ride", "Walk"}
 train_df = public_std[public_std["sport_label"].isin(valid_sports)].copy()
 
-feat = pd.read_csv("strava_activity_features.csv")
-inv = pd.read_csv("gpx_inventory.csv")
-rep = pd.read_csv("cleaning_report.csv")
-ts_clean = pd.read_csv("strava_timeseries_clean.csv")
+feat = pd.read_csv(BASE_DIR / "strava_activity_features.csv")
+inv = pd.read_csv(BASE_DIR / "gpx_inventory.csv")
+rep = pd.read_csv(BASE_DIR / "cleaning_report.csv")
+ts_clean = pd.read_csv(BASE_DIR / "strava_timeseries_clean.csv")
 
 for df in (feat, inv, rep, ts_clean):
     df["activity_id"] = df["activity_id"].astype("int64")
@@ -107,3 +106,27 @@ results["predicted"] = preds
 results["correct"] = results["sport_label"] == results["predicted"]
 print("\nMisclassified private activities:")
 print(results[~results["correct"]].to_string(index=False))
+
+"""
+
+Confidence & Slow-Run vs. Walk Ambiguity Review
+
+"""
+probs = clf.predict_proba(X_test)
+classes = clf.classes_
+
+prob_df = pd.DataFrame(probs, columns=[f"prob_{c}" for c in classes], index=private_std.index)
+review = pd.concat([
+    private_std[["activity_id", "sport_label", "distance_km", "avg_speed_ms", "avg_heart_rate"]],
+    prob_df,
+], axis=1)
+review["pred"] = preds  # reuses preds already computed above
+review["confidence"] = prob_df.max(axis=1)
+review["ambiguous_run_walk"] = (
+    (review["avg_speed_ms"].between(1.20, 1.70))
+    & ((review["prob_Run"] + review["prob_Walk"]) > 0.70)
+)
+
+print("\nAll private activities sorted by speed (with probabilities & ambiguity flag):")
+print(review.sort_values("avg_speed_ms").round(3).to_string(index=False))
+
