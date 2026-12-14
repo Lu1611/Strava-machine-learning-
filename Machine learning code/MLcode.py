@@ -1,3 +1,7 @@
+import argparse
+from io import BytesIO
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
@@ -5,11 +9,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 
-from pathlib import Path
-import pandas as pd
-
 BASE_DIR = Path(__file__).resolve().parent
-pub = pd.read_csv(BASE_DIR / "strava_data_clean.csv")
 
 MILES_TO_KM = 1.609344
 FEET_TO_M = 0.3048
